@@ -6,7 +6,7 @@ This folder prepares a real authentication and class roster backend using Supaba
 
 1. Create a Supabase project and keep its database and secret keys private.
 2. Apply `migrations/001_class_admin.sql` in the SQL Editor.
-3. Set Edge Function secrets in Supabase Dashboard. Use the actual project values for `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`. Never place the service role key in GitHub or browser code.
+3. Supabase provides project URL and API keys to Edge Functions. Do not copy reserved `SUPABASE_*` values into the repository. Add only a long random `BOOTSTRAP_TOKEN` in Function Secrets. The service-role/secret key stays server-side and must never be placed in GitHub or browser code.
 4. Generate a long one-time `BOOTSTRAP_TOKEN` locally and save it only in Supabase Function Secrets.
 5. Deploy `bootstrap-admin` and `create-member` with the Supabase CLI. The bootstrap function accepts the chosen admin code and password once; remove `BOOTSTRAP_TOKEN` from Function Secrets immediately afterwards.
 6. Set the project URL and publishable/anon key in `supabase-config.js`. This public key is safe only because database RLS is enabled.
